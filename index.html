@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ერთი კარიერა. ორი რეალობა.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+<style>
+
+:root {
+    --red: #b51e35;
+    --cream: #f4ebdd;
+    --pink: #e7a9b5;
+    --black: #191919;
+    --white: #fffaf3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Noto Sans Georgian', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--red);
+    color: white;
+}
+
+nav {
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    border-bottom: 2px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--black);
+    margin-left: 22px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.hero {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+}
+
+.portrait {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(.58);
+    transition: transform 1s;
+}
+
+.portrait:hover img {
+    transform: scale(1.07);
+}
+
+.portrait-label {
+    position: absolute;
+    bottom: 30px;
+    left: 35px;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.hero-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: white;
+    pointer-events: none;
+}
+
+.hero-text small {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7.5vw, 110px);
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -3px;
+    text-shadow: 0 4px 30px #0005;
+}
+
+.hero h1 span {
+    background: var(--red);
+    padding: 0 12px;
+}
+
+.hero-text p {
+    margin-top: 30px;
+}
+
+.scroll-btn {
+    display: inline-block;
+    pointer-events: auto;
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 14px 24px;
+    margin-top: 30px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.scroll-btn:hover {
+    background: white;
+    color: var(--black);
+}
+
+.ticker {
+    overflow: hidden;
+    background: var(--red);
+    color: var(--cream);
+    padding: 18px 0;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    animation: ticker 22s linear infinite;
+}
+
+.ticker-track span {
+    padding-right: 30px;
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.intro {
+    padding: 100px 8%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--red);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(30px, 4.5vw, 65px);
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.intro p {
+    margin-top: 25px;
+    max-width: 850px;
+}
+
+.quiz {
+    background: var(--black);
+    color: var(--cream);
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.quiz .tag {
+    color: var(--pink);
+}
+
+.quiz h2 {
+    max-width: 900px;
+    margin: auto;
+}
+
+.guess {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(75px, 12vw, 150px);
+    color: var(--pink);
+    font-weight: 700;
+    margin: 25px 0;
+}
+
+input[type=range] {
+    width: 85%;
+    max-width: 550px;
+    accent-color: var(--red);
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    max-width: 550px;
+    width: 85%;
+    margin: 10px auto 25px;
+    font-size: 12px;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    padding: 16px 35px;
+    background: var(--red);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: var(--pink);
+    color: var(--black);
+}
+
+#answer {
+    max-width: 700px;
+    margin: 30px auto 0;
+    color: var(--pink);
+}
+
+#answer strong {
+    display: block;
+    font-size: 65px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.chapter {
+    padding: 100px 8%;
+    border-bottom: 2px solid var(--black);
+}
+
+.chapter-top {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.chapter-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 115px;
+    line-height: 1;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.chapter-top p {
+    max-width: 750px;
+    margin-top: 20px;
+}
+
+.chart {
+    background: var(--white);
+    border: 2px solid var(--black);
+    box-shadow: 8px 8px 0 var(--black);
+    padding: 35px;
+    margin: 35px 0;
+}
+
+.chart-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.chart-subtitle {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+}
+
+.chart-container.tall {
+    height: 650px;
+}
+
+.source {
+    font-size: 11px;
+    color: #555;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    line-height: 1.8;
+}
+
+.source a {
+    color: var(--red);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.finding {
+    padding: 25px;
+    border-left: 7px solid var(--red);
+    background: var(--pink);
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+.finding b {
+    color: #811326;
+}
+
+.salary-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--black);
+    margin-top: 50px;
+}
+
+.salary-box {
+    padding: 45px 20px;
+    text-align: center;
+    background: var(--red);
+    color: white;
+}
+
+.salary-box:last-child {
+    background: var(--black);
+}
+
+.salary-box strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(25px, 5vw, 65px);
+    display: block;
+}
+
+.salary-box span {
+    font-size: 13px;
+}
+
+.gap-card {
+    padding: 45px 25px;
+    margin-top: 35px;
+    background: var(--pink);
+    border: 2px solid var(--black);
+    text-align: center;
+}
+
+.gap-card strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(55px, 10vw, 110px);
+    line-height: 1.2;
+    color: var(--red);
+}
+
+.photo-break {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.photo-break img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(.45);
+}
+
+.photo-break h2 {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    right: 8%;
+    transform: translateY(-50%);
+    color: white;
+    max-width: 1000px;
+}
+
+.photo-break h2 span {
+    color: var(--pink);
+}
+
+.ladder {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    min-height: 300px;
+    padding: 30px;
+    background: var(--pink);
+    border: 2px solid var(--black);
+    margin-bottom: 15px;
+}
+
+.step {
+    width: 23%;
+    background: var(--red);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+    border: 2px solid var(--black);
+}
+
+.step:nth-child(1) { height: 65px; }
+.step:nth-child(2) { height: 115px; }
+.step:nth-child(3) { height: 165px; }
+.step:nth-child(4) { height: 215px; }
+
+.step:last-child {
+    background: var(--black);
+}
+
+.note {
+    font-size: 11px;
+    color: #555;
+}
+
+.summary {
+    padding: 80px 8%;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.summary-card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 30px;
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+.summary-card strong {
+    display: block;
+    font-size: clamp(35px, 5vw, 65px);
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--red);
+    margin-bottom: 15px;
+}
+
+.summary-card p {
+    font-size: 13px;
+}
+
+.conclusion {
+    background: var(--red);
+    color: var(--cream);
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.conclusion h2 {
+    font-size: clamp(40px, 7vw, 95px);
+    max-width: 1100px;
+    margin: auto;
+}
+
+.conclusion p {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.conclusion .tag {
+    color: var(--pink);
+}
+
+footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 60px 8%;
+}
+
+footer a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid #ffffff33;
+    margin: 30px 0;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: var(--red);
+    z-index: 999;
+}
+
+@media(max-width: 750px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+
+    .portrait {
+        min-height: 540px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-text small {
+        letter-spacing: 2px;
+    }
+
+    .intro, .chapter {
+        padding: 60px 7%;
+    }
+
+    .chapter-top {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .chapter-number {
+        font-size: 70px;
+    }
+
+    .chart {
+        padding: 15px;
+    }
+
+    .chart-container {
+        height: 350px;
+    }
+
+    .chart-container.tall {
+        height: 700px;
+    }
+
+    .photo-break {
+        height: 350px;
+    }
+
+    .ladder {
+        padding: 15px;
+    }
+
+    .step {
+        font-size: 9px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<nav>
+
+    <div class="logo">DATA<span>.</span>STORY</div>
+
+    <div>
+        <a href="#salary">01 / ხელფასი</a>
+        <a href="#career">02 / კარიერა</a>
+        <a href="#education">03 / განათლება</a>
+        <a href="#sources">წყაროები</a>
+    </div>
+
+</nav>
+
+<!-- მთავარი გვერდი -->
+
+<header class="hero">
+
+    <div class="portrait">
+
+        <img
+        src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1200&auto=format&fit=crop&q=85"
+        alt="ქალის პორტრეტი">
+
+        <div class="portrait-label">HER STORY</div>
+
+    </div>
+
+    <div class="portrait">
+
+        <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1200&auto=format&fit=crop&q=85"
+        alt="კაცის პორტრეტი">
+
+        <div class="portrait-label">HIS STORY</div>
+
+    </div>
+
+    <div class="hero-text">
+
+        <small>GEORGIA / DATA STORY / 2026</small>
+
+        <h1>
+            ერთი კარიერა.<br>
+            <span>ორი რეალობა.</span>
+        </h1>
+
+        <p>
+            ერთნაირი ამბიციები.
+            განსხვავებული შესაძლებლობები.
+        </p>
+
+        <a class="scroll-btn" href="#intro">
+            აღმოაჩინე ისტორია ↓
+        </a>
+
+    </div>
+
+</header>
+
+<!-- მოძრავი ტექსტი -->
+
+<div class="ticker">
+
+    <div class="ticker-track">
+
+        <span>
+            EQUALITY ✳ CAREER ✳ OPPORTUNITY ✳
+            DATA TELLS A STORY ✳
+        </span>
+
+        <span aria-hidden="true">
+            EQUALITY ✳ CAREER ✳ OPPORTUNITY ✳
+            DATA TELLS A STORY ✳
+        </span>
+
+    </div>
+
+</div>
+
+<!-- შესავალი -->
+
+<section class="intro" id="intro">
+
+    <div class="reveal">
+
+        <div class="tag">THE QUESTION / 001</div>
+
+        <h2>
+            კარიერას სქესი აქვს<span style="color:#b51e35">?</span>
+        </h2>
+
+        <p>
+            წარმოიდგინე ორი ადამიანი, რომლებსაც მსგავსი
+            ამბიციები და კარიერული მიზნები აქვთ.
+            რამდენად თანაბარი შესაძლებლობები აქვთ მათ
+            საქართველოს შრომის ბაზარზე?
+        </p>
+
+        <p>
+            საქართველოს სტატისტიკის ეროვნული სამსახურის
+            ოფიციალურ მონაცემებზე დაყრდნობით,
+            ვიკვლევთ ქალებისა და კაცების ანაზღაურებას,
+            პროფესიულ ჯგუფებსა და განათლების
+            კავშირს დასაქმებასთან.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ინტერაქტიული შეკითხვა -->
+
+<section class="quiz">
+
+    <div class="tag">BEFORE YOU SCROLL / გამოიცანი</div>
+
+    <h2>
+        შენი აზრით, რამდენი პროცენტით ნაკლები იყო
+        ქალების საშუალო ხელფასი კაცებისაზე 2025 წელს?
+    </h2>
+
+    <div class="guess" id="guessValue">25%</div>
+
+    <input
+        type="range"
+        min="0"
+        max="60"
+        value="25"
+        id="guessSlider"
+        aria-label="გამოიცანი სახელფასო სხვაობა">
+
+    <div class="range-labels">
+        <span>0%</span>
+        <span>30%</span>
+        <span>60%</span>
+    </div>
+
+    <button onclick="showAnswer()">
+        გაიგე პასუხი
+    </button>
+
+    <div id="answer" aria-live="polite"></div>
+
+</section>
+
+<!-- პირველი ვიზუალიზაცია -->
+
+<section class="chapter reveal" id="salary">
+
+    <div class="chapter-top">
+
+        <div class="chapter-number">01.</div>
+
+        <div>
+
+            <div class="tag">MONEY / THE PAY GAP</div>
+
+            <h2>
+                ხელფასი იზრდება.<br>
+                სხვაობა რჩება.
+            </h2>
+
+            <p>
+                როგორ შეიცვალა ქალებისა და კაცების
+                საშუალო თვიური ნომინალური ანაზღაურება
+                საქართველოში 2007–2025 წლებში?
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="chart">
+
+        <div class="chart-title">
+            საშუალო თვიური ანაზღაურება სქესის მიხედვით
+        </div>
+
+        <div class="chart-subtitle">
+            საქართველო • 2007–2025 • ლარი
+        </div>
+
+        <!-- ISH : აქ შეიძლება Embed კოდის ჩასმა -->
+
+        <div class="chart-container">
+            <canvas id="salaryChart"></canvas>
+        </div>
+
+        <div class="source">
+
+            წყარო: საქსტატი, დაქირავებით დასაქმებულთა
+            საშუალო თვიური ნომინალური ხელფასი, 2025.
+            გამოქვეყნდა 09.10.2026.
+            დიაგრამა №3.
+
+            <br>
+
+            <a href="https://www.geostat.ge/media/83275/Average-Monthly-Nominal-Earnings-of-Employees---2025.pdf#page=4"
+            target="_blank" rel="noopener">
+                ოფიციალური სტატისტიკური ანგარიში (PDF) ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="salary-visual">
+
+        <div class="salary-box">
+            <strong>1 743.4 ₾</strong>
+            <span>ქალების საშუალო ხელფასი, 2025</span>
+        </div>
+
+        <div class="salary-box">
+            <strong>2 586.5 ₾</strong>
+            <span>კაცების საშუალო ხელფასი, 2025</span>
+        </div>
+
+    </div>
+
+    <div class="gap-card">
+
+        <strong>843.1 ₾</strong>
+
+        <p>
+            საშუალო თვიურ ანაზღაურებებს შორის
+            სხვაობა 2025 წელს.
+        </p>
+
+    </div>
+
+    <div class="finding">
+
+        <b>მთავარი მიგნება:</b><br>
+
+        2007–2025 წლებში ორივე ჯგუფის ნომინალური
+        ანაზღაურება გაიზარდა, თუმცა ყოველ წელს
+        კაცების საშუალო ხელფასი ქალებისაზე მაღალი იყო.
+
+        2025 წელს ქალების საშუალო ხელფასი
+        კაცებისაზე დაახლოებით 32.6%-ით ნაკლები იყო.
+
+    </div>
+
+</section>
+
+<!-- ფოტოს სექცია -->
+
+<section class="photo-break">
+
+    <img
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&auto=format&fit=crop&q=85"
+        alt="თანამედროვე სამუშაო გარემო"
+        loading="lazy">
+
+    <h2>
+        ერთი სამუშაო სივრცე.<br>
+        <span>განსხვავებული გამოცდილება.</span>
+    </h2>
+
+</section>
+
+<!-- მეორე ვიზუალიზაცია -->
+
+<section class="chapter reveal" id="career">
+
+    <div class="chapter-top">
+
+        <div class="chapter-number">02.</div>
+
+        <div>
+
+            <div class="tag">POSITION / CAREER LADDER</div>
+
+            <h2>
+                კარიერული კიბე.<br>
+                რამდენად თანაბარია გზა?
+            </h2>
+
+            <p>
+                ქალებისა და კაცების საშუალო თვიური
+                ანაზღაურების შედარება ცხრა პროფესიული
+                ჯგუფის მიხედვით, 2025 წელს.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="ladder">
+
+        <div class="step">დასაწყისი</div>
+        <div class="step">გამოცდილება</div>
+        <div class="step">პროფესიონალი</div>
+        <div class="step">მენეჯერი</div>
+
+    </div>
+
+    <p class="note">
+        კარიერული კიბე კონცეპტუალური ილუსტრაციაა
+        და არა სტატისტიკური დიაგრამა.
+    </p>
+
+    <div class="chart">
+
+        <div class="chart-title">
+            ანაზღაურება პროფესიული ჯგუფებისა
+            და სქესის მიხედვით
+        </div>
+
+        <div class="chart-subtitle">
+            საქართველო • 2025 • ლარი
+        </div>
+
+        <!--  2: აქ შეიძლება Embed კოდის ჩასმა -->
+
+        <div class="chart-container tall">
+            <canvas id="careerChart"></canvas>
+        </div>
+
+        <div class="source">
+
+            წყარო: საქსტატი, დაქირავებით დასაქმებულთა
+            საშუალო თვიური ნომინალური ხელფასი
+            პროფესიების მიხედვით, 2025.
+            გამოქვეყნდა 30.10.2026.
+            დიაგრამა №2.
+
+            <br>
+
+            <a href="https://www.geostat.ge/media/83687/Average-Monthly-Nominal-Earnings-of-Employees-by-Occupation---2025.pdf#page=3"
+            target="_blank" rel="noopener">
+                ოფიციალური სტატისტიკური ანგარიში (PDF) ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="salary-visual">
+
+        <div class="salary-box">
+            <strong>2 713 ₾</strong>
+            <span>ქალი მენეჯერების საშუალო ხელფასი</span>
+        </div>
+
+        <div class="salary-box">
+            <strong>4 312 ₾</strong>
+            <span>კაცი მენეჯერების საშუალო ხელფასი</span>
+        </div>
+
+    </div>
+
+    <div class="finding">
+
+        <b>მთავარი მიგნება:</b><br>
+
+        ცხრა პროფესიული ჯგუფიდან ყველა კატეგორიაში
+        კაცების საშუალო ანაზღაურება უფრო მაღალია.
+
+        ყველაზე დიდი თანხობრივი სხვაობა მენეჯერების
+        კატეგორიაში ფიქსირდება — 1 599 ლარი.
+
+        ეს მონაცემები არ ნიშნავს, რომ ზუსტად ერთსა
+        და იმავე სამუშაოზე ანაზღაურება აუცილებლად
+        განსხვავებულია.
+
+    </div>
+
+</section>
+
+<!-- განათლების ფოტო -->
+
+<section class="photo-break">
+
+    <img
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&auto=format&fit=crop&q=85"
+        alt="უნივერსიტეტის კურსდამთავრებულები"
+        loading="lazy">
+
+    <h2>
+        ერთი დიპლომი.<br>
+        <span>თანაბარი შესაძლებლობები?</span>
+    </h2>
+
+</section>
+
+<!-- მესამე ვიზუალიზაცია -->
+
+<section class="chapter reveal" id="education">
+
+    <div class="chapter-top">
+
+        <div class="chapter-number">03.</div>
+
+        <div>
+
+            <div class="tag">EDUCATION / OPPORTUNITY</div>
+
+            <h2>განათლება საკმარისია?</h2>
+
+            <p>
+                ქალებისა და კაცების დასაქმების
+                მაჩვენებლები განათლების დონის მიხედვით.
+                მონაცემები ასახავს 2024 წლის მდგომარეობას.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="chart">
+
+        <div class="chart-title">
+            დასაქმების დონე განათლებისა
+            და სქესის მიხედვით
+        </div>
+
+        <div class="chart-subtitle">
+            საქართველო • 2024 • პროცენტი
+        </div>
+
+        <!--  3: აქ შეიძლება Embed კოდის ჩასმა -->
+
+        <div class="chart-container">
+            <canvas id="educationChart"></canvas>
+        </div>
+
+        <div class="source">
+
+            წყარო: საქსტატი, სტატისტიკური პუბლიკაცია
+            „ქალი და კაცი საქართველოში, 2025“.
+            ბეჭდური გვერდი 74.
+            მონაცემების საანგარიშო წელი — 2024.
+
+            <br>
+
+            <a href="https://www.geostat.ge/media/74962/WOMEN-AND-MEN---2025.pdf#page=75"
+            target="_blank" rel="noopener">
+                ოფიციალური სტატისტიკური პუბლიკაცია (PDF) ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="salary-visual">
+
+        <div class="salary-box">
+            <strong>59.1%</strong>
+            <span>
+                უმაღლესი განათლების მქონე ქალების
+                დასაქმების დონე
+            </span>
+        </div>
+
+        <div class="salary-box">
+            <strong>67.9%</strong>
+            <span>
+                უმაღლესი განათლების მქონე კაცების
+                დასაქმების დონე
+            </span>
+        </div>
+
+    </div>
+
+    <div class="finding">
+
+        <b>მთავარი მიგნება:</b><br>
+
+        განათლების უფრო მაღალ დონეს ორივე ჯგუფში
+        დასაქმების უფრო მაღალი მაჩვენებელი შეესაბამება.
+
+        თუმცა უმაღლესი განათლების მქონე ქალებისა
+        და კაცების დასაქმების დონეებს შორის
+        8.8 პროცენტული პუნქტის სხვაობაა.
+
+    </div>
+
+</section>
+
+<!-- სამი მთავარი მიგნება -->
+
+<section class="summary reveal">
+
+    <div class="tag">THREE NUMBERS / ONE STORY</div>
+
+    <h2>სამი რიცხვი. ერთი ისტორია.</h2>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <strong>32.6%</strong>
+
+            <p>
+                ქალების საშუალო ხელფასი ამდენი
+                პროცენტით ნაკლები იყო კაცებისაზე
+                2025 წელს.
+            </p>
+
+        </div>
+
+        <div class="summary-card">
+
+            <strong>1 599 ₾</strong>
+
+            <p>
+                ქალი და კაცი მენეჯერების საშუალო
+                ხელფასებს შორის სხვაობა 2025 წელს.
+            </p>
+
+        </div>
+
+        <div class="summary-card">
+
+            <strong>8.8 პპ</strong>
+
+            <p>
+                უმაღლესი განათლების მქონე ქალებისა
+                და კაცების დასაქმების დონეებს შორის
+                სხვაობა 2024 წელს.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- დასკვნა -->
+
+<section class="conclusion">
+
+    <div class="tag">THE FINAL QUESTION</div>
+
+    <h2>
+        ნიჭს სქესი არ აქვს.<br>
+        შესაძლებლობებს?
+    </h2>
+
+    <p>
+        ოფიციალური სტატისტიკა აჩვენებს, რომ
+        საქართველოს შრომის ბაზარზე ქალებისა
+        და კაცების საშუალო ანაზღაურებასა და
+        დასაქმების დონეებს შორის განსხვავებები არსებობს.
+    </p>
+
+    <p>
+        ამ განსხვავებების გამომწვევი მიზეზების
+        დასადგენად საჭიროა დამატებითი კვლევა,
+        სამუშაო გამოცდილების, სამუშაო საათების,
+        საქმიანობის სფეროსა და სხვა ფაქტორების
+        გათვალისწინებით.
+    </p>
+
+    <a href="#intro" class="scroll-btn">
+        ისტორიის თავიდან ნახვა ↑
+    </a>
+
+</section>
+
+<!-- ოფიციალური წყაროები -->
+
+<footer id="sources">
+
+    <div class="logo">DATA.STORY / 2026</div>
+
+    <p>ერთი კარიერა. ორი რეალობა.</p>
+
+    <p>
+        ავტორები: ირინკა ლანდია და მარიამ პეტრიაშვილი
+    </p>
+
+    <p>კავკასიის უნივერსიტეტი</p>
+
+    <hr>
+
+    <h3>ოფიციალური სტატისტიკური წყაროები</h3>
+
+    <p>
+        01 /
+        <a href="https://www.geostat.ge/media/83275/Average-Monthly-Nominal-Earnings-of-Employees---2025.pdf#page=4"
+        target="_blank" rel="noopener">
+            საქსტატი — საშუალო თვიური ხელფასი, 2025 ↗
+        </a>
+    </p>
+
+    <p>
+        02 /
+        <a href="https://www.geostat.ge/media/83687/Average-Monthly-Nominal-Earnings-of-Employees-by-Occupation---2025.pdf#page=3"
+        target="_blank" rel="noopener">
+            საქსტატი — ხელფასები პროფესიების მიხედვით,
+            2025 ↗
+        </a>
+    </p>
+
+    <p>
+        03 /
+        <a href="https://www.geostat.ge/media/74962/WOMEN-AND-MEN---2025.pdf#page=75"
+        target="_blank" rel="noopener">
+            საქსტატი — ქალი და კაცი საქართველოში,
+            2025, გვერდი 74 ↗
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.geostat.ge/ka"
+        target="_blank" rel="noopener">
+            საქართველოს სტატისტიკის ეროვნული სამსახური ↗
+        </a>
+    </p>
+
+    <hr>
+
+    <h3>დიზაინი და ტექნოლოგიები</h3>
+
+    <p>
+        ვებსაიტი: HTML
+    </p>
+
+    <p>
+        
+        <a 
+        target="_blank" rel="noopener">
+            
+        </a>
+    </p>
+
+    <p>
+       
+            
+        </a>
+    </p>
+
+    <p>
+        ფოტოები:
+        <a href="https://unsplash.com/"
+        target="_blank" rel="noopener">
+            Unsplash ↗
+        </a>
+    </p>
+
+    <p>
+        
+    </p>
+
+</footer>
+
+<script>
+
+// ოფიციალური მონაცემები — საქსტატი
+
+const years = [
+    "2007", "2008", "2009", "2010", "2011",
+    "2012", "2013", "2014", "2015", "2016",
+    "2017", "2018", "2019", "2020", "2021",
+    "2022", "2023", "2024", "2025"
+];
+
+const womenSalary = [
+    240.2, 367.7, 398.3, 426.6, 460.2,
+    517.9, 585.0, 617.9, 692.5, 731.2,
+    770.2, 822.6, 869.1, 952.2, 1055.5,
+    1247.7, 1425.4, 1591.6, 1743.4
+];
+
+const menSalary = [
+    475.6, 678.4, 690.8, 742.8, 771.1,
+    859.6, 920.3, 980.0, 1074.3, 1116.6,
+    1197.4, 1280.7, 1361.8, 1407.7, 1537.9,
+    1827.0, 2099.8, 2340.7, 2586.5
+];
+
+// ინტერაქტიული შეკითხვა
+
+const slider = document.getElementById("guessSlider");
+const guessValue = document.getElementById("guessValue");
+
+const actualGap =
+    (2586.5 - 1743.4) / 2586.5 * 100;
+
+slider.addEventListener("input", function() {
+
+    guessValue.textContent = this.value + "%";
+
+    document.getElementById("answer").innerHTML = "";
+
+});
+
+function showAnswer() {
+
+    const guess = Number(slider.value);
+
+    const difference =
+        Math.abs(guess - actualGap).toFixed(1);
+
+    document.getElementById("answer").innerHTML = `
+
+        <strong>${actualGap.toFixed(1)}%</strong>
+
+        <p>
+            საქსტატის 2025 წლის მონაცემებით,
+            ქალების საშუალო ხელფასი კაცებისაზე
+            ${actualGap.toFixed(1)}%-ით ნაკლები იყო.
+        </p>
+
+        <p>
+            შენი პასუხი რეალურ მაჩვენებელს
+            ${difference} პროცენტული პუნქტით განსხვავდება.
+        </p>
+
+    `;
+
+}
+
+// დიაგრამების საერთო სტილი
+
+if (typeof Chart !== "undefined") {
+
+Chart.defaults.font.family =
+    "'Noto Sans Georgian', sans-serif";
+
+Chart.defaults.color = "#191919";
+
+const red = "#b51e35";
+const black = "#191919";
+
+function commonOptions(unit) {
+
+    return {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        interaction: {
+            mode: "index",
+            intersect: false
+        },
+
+        plugins: {
+
+            legend: {
+                position: "top",
+                labels: {
+                    usePointStyle: true,
+                    padding: 22
+                }
+            },
+
+            tooltip: {
+
+                backgroundColor: "#191919",
+                padding: 14,
+
+                callbacks: {
+
+                    label: function(context) {
+
+                        const value =
+                            context.chart.options.indexAxis === "y"
+                            ? context.parsed.x
+                            : context.parsed.y;
+
+                        return context.dataset.label +
+                            ": " +
+                            value.toLocaleString("en-US") +
+                            unit;
+                    }
+                }
+            }
+        }
+    };
+}
+
+// ვიზუალიზაცია 1 — ხელფასები 2007–2025
+
+new Chart(document.getElementById("salaryChart"), {
+
+    type: "line",
+
+    data: {
+
+        labels: years,
+
+        datasets: [
+
+            {
+                label: "ქალები",
+                data: womenSalary,
+                borderColor: red,
+                backgroundColor: red,
+                borderWidth: 3,
+                pointRadius: 3,
+                pointHoverRadius: 7,
+                tension: 0
+            },
+
+            {
+                label: "კაცები",
+                data: menSalary,
+                borderColor: black,
+                backgroundColor: black,
+                borderWidth: 3,
+                pointRadius: 3,
+                pointHoverRadius: 7,
+                tension: 0
+            }
+        ]
+    },
+
+    options: {
+
+        ...commonOptions(" ₾"),
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+                max: 3000,
+                ticks: {
+                    callback: value => value + " ₾"
+                }
+            },
+
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+
+});
+
+// ვიზუალიზაცია 2 — პროფესიული ჯგუფები, 2025
+
+new Chart(document.getElementById("careerChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "მენეჯერები",
+            "პროფესიონალები",
+            "ტექნიკოსები და დამხმარე სპეციალისტები",
+            "ხელოსნები და მონათესავე პროფესიები",
+            "დანადგარების ოპერატორები და ამწყობები",
+            "ოფისის დამხმარე პერსონალი",
+            "მომსახურება და გაყიდვები",
+            "სოფლის, სატყეო და თევზის მეურნეობა",
+            "დაბალკვალიფიციური პროფესიები"
+
+        ],
+
+        datasets: [
+
+            {
+                label: "ქალები",
+                data: [
+                    2713, 1915, 1763,
+                    1343, 1501, 1694,
+                    1311, 1044, 893
+                ],
+                backgroundColor: red,
+                borderRadius: 3
+            },
+
+            {
+                label: "კაცები",
+                data: [
+                    4312, 3113, 2583,
+                    2239, 1968, 2228,
+                    1758, 1355, 1479
+                ],
+                backgroundColor: black,
+                borderRadius: 3
+            }
+        ]
+    },
+
+    options: {
+
+        ...commonOptions(" ₾"),
+
+        indexAxis: "y",
+
+        scales: {
+
+            x: {
+
+                beginAtZero: true,
+                max: 5000,
+
+                ticks: {
+                    callback: value => value + " ₾"
+                }
+            },
+
+            y: {
+
+                grid: {
+                    display: false
+                },
+
+                ticks: {
+                    font: {
+                        size: 10
+                    }
+                }
+            }
+        }
+    }
+
+});
+
+// ვიზუალიზაცია 3 — განათლება და დასაქმება, 2024
+
+new Chart(document.getElementById("educationChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            ["დაწყებითი", "ან საბაზო"],
+            ["სრული", "ზოგადი"],
+            "პროფესიული",
+            "უმაღლესი"
+
+        ],
+
+        datasets: [
+
+            {
+                label: "ქალები",
+                data: [12.7, 30.8, 40.8, 59.1],
+                backgroundColor: red,
+                borderRadius: 4
+            },
+
+            {
+                label: "კაცები",
+                data: [22.1, 55.5, 57.7, 67.9],
+                backgroundColor: black,
+                borderRadius: 4
+            }
+        ]
+    },
+
+    options: {
+
+        ...commonOptions("%"),
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+                max: 100,
+
+                ticks: {
+                    callback: value => value + "%"
+                }
+            },
+
+            x: {
+
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+
+});
+
+} else {
+
+    document.querySelectorAll(".chart-container")
+        .forEach(container => {
+
+            container.innerHTML =
+                "<p>დიაგრამის ჩასატვირთად საჭიროა ინტერნეტთან კავშირი.</p>";
+
+        });
+}
+
+// სქროლვის ანიმაცია
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+} else {
+
+    document.querySelectorAll(".reveal").forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+// სქროლვის პროგრესის ინდიკატორი
+
+window.addEventListener("scroll", () => {
+
+    const height =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress = height > 0
+        ? window.scrollY / height * 100
+        : 0;
+
+    document.getElementById("progress").style.width =
+        progress + "%";
+
+});
+
+</script>
+
+</body>
+</html>
